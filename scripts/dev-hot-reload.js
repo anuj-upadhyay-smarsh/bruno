@@ -16,7 +16,6 @@
 const { execSync } = require('child_process');
 const { readFileSync } = require('fs');
 
-// Get major version from .nvmrc (e.g. v22.1.0  -> v22)
 const NODE_VERSION = readFileSync('.nvmrc', 'utf8').trim().split('.')[0];
 
 // Configuration
