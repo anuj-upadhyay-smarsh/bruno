@@ -12,16 +12,6 @@ const icons = {
   working: '⚡'
 };
 
-const execCommand = (command, description) => {
-  try {
-    console.log(`\n${icons.working} ${description}...`);
-    execSync(command, { stdio: 'inherit' });
-    console.log(`${icons.success} ${description} completed`);
-  } catch (error) {
-    console.error(`${icons.error} ${description} failed`);
-    throw error;
-  }
-};
 
 const glob = function (startPath, pattern) {
   let results = [];
