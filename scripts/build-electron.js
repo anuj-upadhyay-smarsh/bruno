@@ -4,48 +4,7 @@ const util = require('util');
 const spawn = util.promisify(require('child_process').spawn);
 const path = require('path');
 
-async function deleteFileIfExists(filePath) {
-  try {
-    const exists = await fs.pathExists(filePath);
-    if (exists) {
-      await fs.remove(filePath);
-      console.log(`${filePath} has been successfully deleted.`);
-    } else {
-      console.log(`${filePath} does not exist.`);
-    }
-  } catch (err) {
-    console.error(`Error while checking the existence of ${filePath}: ${err}`);
-  }
-}
 
-async function copyFolderIfExists(srcPath, destPath) {
-  try {
-    const exists = await fs.pathExists(srcPath);
-    if (exists) {
-      await fs.copy(srcPath, destPath);
-      console.log(`${srcPath} has been successfully copied.`);
-    } else {
-      console.log(`${srcPath} was not copied as it does not exist.`);
-    }
-  } catch (err) {
-    console.error(`Error while checking the existence of ${srcPath}: ${err}`);
-  }
-}
-
-async function removeSourceMapFiles(directory) {
-  try {
-    const files = await fs.readdir(directory);
-    for (const file of files) {
-      if (file.endsWith('.map')) {
-        const filePath = path.join(directory, file);
-        await fs.remove(filePath);
-        console.log(`${filePath} has been successfully deleted.`);
-      }
-    }
-  } catch (error) {
-    console.error(`Error while deleting .map files: ${error}`);
-  }
-}
 
 async function execCommandWithOutput(command) {
   return new Promise(async (resolve, reject) => {
